@@ -1,0 +1,46 @@
+// COMP301 - gRPC Product Service contract.
+
+syntax = "proto3";
+
+package product;
+
+option java_package = "com.example.product";
+option java_multiple_files = true;
+option java_outer_classname = "ProductProto";
+
+// A single product offered by the online shop.
+message Product {
+  int32  product_id  = 1;
+  string name        = 2;
+  string description = 3;
+  double price       = 4;
+  bool   available   = 5;
+  string category    = 6;
+  // Schema evolution (Task 5.2): added later with the next unused field number.
+  float  rating      = 7;
+}
+
+// Request for a single product by its ID.
+message ProductRequest {
+  int32 product_id = 1;
+}
+
+// Empty request used by list / stream operations.
+message ProductListRequest {
+}
+
+// A list of products returned in one response.
+message ProductListResponse {
+  repeated Product products = 1;
+}
+
+service ProductService {
+  // Unary: one ID in, one Product out.
+  rpc GetProduct (ProductRequest) returns (Product);
+
+  // Unary: empty request in, all available products in a single response.
+  rpc GetAvailableProducts (ProductListRequest) returns (ProductListResponse);
+
+  // Server streaming: empty request in, available products sent one by one.
+  rpc StreamProducts (ProductListRequest) returns (stream Product);
+}
