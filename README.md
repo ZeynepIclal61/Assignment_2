@@ -1,7 +1,8 @@
 # COMP301 – gRPC Product Service
 
 **Course / assignment:** COMP301 Software Architectures – Building a gRPC-Based Product Service
-**Student:** Zeynep İclal Ülper – Student no: U20232905049
+**Student:** Zeynep İclal Ülper –
+**Student no:** U20232905049
 
 A standalone Product Service built with gRPC Java and Protocol Buffers. It has a server with an in-memory repository and a client that demonstrates unary RPCs, `NOT_FOUND` handling, a two-second deadline, server streaming, Protobuf serialization and schema evolution.
 
